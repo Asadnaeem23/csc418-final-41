@@ -1,0 +1,20 @@
+groups:
+  - name: shopcalc_alerts
+    rules:
+      - alert: AppDown
+        expr: up{job="{{ app_name }}"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "{{ app_name }} is down"
+          description: "ShopCalc target {{ app_target }} has been unreachable for 1 minute."
+
+      - alert: HighCPU
+        expr: 100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[2m])) * 100) > {{ high_cpu_threshold }}
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High CPU usage on EC2 instance"
+          description: "CPU usage has been above {{ high_cpu_threshold }}% for 1 minute."
