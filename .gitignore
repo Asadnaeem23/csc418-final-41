@@ -1,0 +1,11 @@
+target/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+.vscode/
+*.pem
+*.key
+.env
